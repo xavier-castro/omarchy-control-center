@@ -75,7 +75,7 @@ Ui.Panel {
   property string activePowerProfile: ""
   property string expectedPowerProfile: ""
   property string powerProfileErrorKey: ""
-  property string nepaliDate: Model.nepaliDate(new Date())
+  property string nepaliDate: Qt.formatDate(new Date(), "dddd, MMMM d")
   readonly property var monitorService: root.bar && root.bar.shell
     ? root.bar.shell.serviceFor(root.moduleName) : null
   readonly property var monitorLayouts: monitorService || monitorFallback.item
@@ -839,7 +839,7 @@ Ui.Panel {
     repeat: true
     triggeredOnStart: true
     running: root.opened
-    onTriggered: root.nepaliDate = Model.nepaliDate(new Date())
+    onTriggered: root.nepaliDate = Qt.formatDate(new Date(), "dddd, MMMM d")
   }
 
   Timer {
