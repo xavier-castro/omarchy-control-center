@@ -3,7 +3,7 @@
   "id": "io.github.aadityapageni.control-center",
   "name": "Control Center",
   "version": "0.1.0",
-  "author": "aadityapageni",
+  "author": "xavier-castro",
   "license": "MIT",
   "description": "A right-side drawer for Omarchy settings, devices, and notifications",
   "kinds": [
