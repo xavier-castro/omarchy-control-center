@@ -4,7 +4,7 @@ import qs.Commons
 
 BarWidget {
   id: root
-  moduleName: "io.github.aadityapageni.control-center"
+  moduleName: "xavier-castro.control-center"
 
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item

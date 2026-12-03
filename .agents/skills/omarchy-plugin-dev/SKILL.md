@@ -16,7 +16,7 @@ is `BarWidget.qml`, and its popup is implemented in `Panel.qml`.
   relying on a particular Quickshell type or host API. Treat packaged sources
   as read-only.
 - Keep the manifest ID, QML `moduleName`, IPC target, README install commands,
-  and plugin directory aligned with `io.github.aadityapageni.control-center`.
+  and plugin directory aligned with `xavier-castro.control-center`.
 
 ## Implementation rules
 

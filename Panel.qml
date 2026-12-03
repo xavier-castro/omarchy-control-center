@@ -17,7 +17,7 @@ import "ControlCenterModel.js" as Model
 
 Ui.Panel {
   id: root
-  moduleName: "io.github.aadityapageni.control-center"
+  moduleName: "xavier-castro.control-center"
   manageIpc: false
 
   property var anchorItem: null

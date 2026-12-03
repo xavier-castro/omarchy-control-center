@@ -29,7 +29,7 @@ for the project-specific plugin workflow and references.
 Install and enable the widget with one command:
 
 ```sh
-omarchy plugin add https://github.com/aadityapageni/omarchy-control-center.git --enable --yes
+omarchy plugin add https://github.com/xavier-castro/omarchy-control-center.git --enable --yes
 ```
 
 This clones and validates the plugin, then adds it to the right side of the
@@ -41,7 +41,7 @@ The shell watches plugin files and reloads them automatically. To remove the
 widget, run:
 
 ```sh
-omarchy plugin remove io.github.aadityapageni.control-center
+omarchy plugin remove xavier-castro.control-center
 ```
 
 The command asks for confirmation and removes a Git-managed installation
