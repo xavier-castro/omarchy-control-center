@@ -55,11 +55,11 @@ BarWidget {
     directory: Qt.resolvedUrl("i18n")
   }
 
-  WidgetButton {
+  BarIconButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: "⚙"
+    text: "󰒓"
     tooltipText: strings.t("widget.tooltip")
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.LeftButton) root.toggle()

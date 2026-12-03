@@ -24,6 +24,16 @@ Ui.Panel {
   property var hostWidget: null
   property string page: "home"
   property bool drawerEntered: false
+  // Horizontal centre of the bar button, in overlay coordinates; the drawer
+  // drops down from here. -1 until measured.
+  property real anchorCenterX: -1
+
+  function updateAnchorCenter() {
+    var anchorWindow = root.anchorItem ? root.anchorItem.QsWindow.window : null
+    if (!anchorWindow || !anchorWindow.contentItem) return
+    var p = root.anchorItem.mapToItem(anchorWindow.contentItem, root.anchorItem.width / 2, 0)
+    root.anchorCenterX = p.x
+  }
   property bool focusPrimed: false
   property string errorKey: ""
   property string wifiMessageKey: ""
@@ -656,8 +666,10 @@ Ui.Panel {
       focusPrimeTimer.stop()
       closeTimer.stop()
       if (bar) bar.requestPopout(hostWidget || root)
+      updateAnchorCenter()
       Qt.callLater(function() {
         if (!root.opened) return
+        root.updateAnchorCenter()
         if (surface.contentReady) root.drawerEntered = true
         keyCatcher.forceActiveFocus()
         if (surface.backingWindowVisible) focusPrimeTimer.restart()
@@ -1376,7 +1388,25 @@ Ui.Panel {
           readonly property real targetWidth: Math.min(
             Style.space(440), Math.max(1, surface.width - edgeMargin * 2))
 
-          x: root.drawerEntered ? surface.width - width - edgeMargin : surface.width
+          // Sit under the button that opened it, kept on screen.
+          x: {
+            var cx = root.anchorCenterX >= 0 ? root.anchorCenterX : surface.width - width / 2 - edgeMargin
+            return Math.max(edgeMargin, Math.min(surface.width - width - edgeMargin, cx - width / 2))
+          }
+          // Float down from the bar: drop in from above while fading and
+          // growing from the top edge nearest the button.
+          opacity: root.drawerEntered ? 1 : 0
+          scale: root.drawerEntered ? 1 : 0.94
+          transformOrigin: Item.Top
+          transform: Translate {
+            y: root.drawerEntered ? 0 : -Style.space(28)
+            Behavior on y {
+              NumberAnimation {
+                duration: Style.duration(220)
+                easing.type: Easing.OutCubic
+              }
+            }
+          }
           anchors.top: parent.top
           anchors.bottom: parent.bottom
           anchors.topMargin: (root.bar && root.bar.position === "top" ? root.bar.barSize : 0) + edgeMargin
@@ -1388,9 +1418,16 @@ Ui.Panel {
           border.color: Commons.Color.popups.border
           clip: true
 
-          Behavior on x {
+          Behavior on opacity {
             NumberAnimation {
-              duration: Style.duration(190)
+              duration: Style.duration(180)
+              easing.type: Easing.OutCubic
+            }
+          }
+
+          Behavior on scale {
+            NumberAnimation {
+              duration: Style.duration(220)
               easing.type: Easing.OutCubic
             }
           }
